@@ -1,0 +1,27 @@
+#!/bin/sh /etc/rc.common
+# OpenWrt procd init for EpixNAS: apply Tailscale Exit Node rules after mihomo/tailscaled are up.
+# Install: copy to /etc/init.d/mihomo-exitnode && chmod +x && /etc/init.d/mihomo-exitnode enable
+
+START=95
+STOP=10
+USE_PROCD=1
+
+SCRIPT="/root/contabo/network-audit-2026Q2/apply_exitnode_rules_safe.sh"
+
+start_service() {
+    procd_open_instance
+    procd_set_param command /bin/sh -c "${SCRIPT} apply"
+    procd_set_param respawn 3600 5 0
+    procd_set_param stdout 1
+    procd_set_param stderr 1
+    procd_close_instance
+}
+
+stop_service() {
+    [ -x "${SCRIPT}" ] && "${SCRIPT}" rollback || true
+}
+
+reload_service() {
+    stop
+    start
+}

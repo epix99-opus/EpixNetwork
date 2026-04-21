@@ -1,0 +1,26 @@
+# --- 凭据 ---
+secrets/
+!secrets/.gitkeep
+
+# --- 归档 ---
+_archive_legacy_2026-04-20/
+
+# --- IDE / OS ---
+.trae/
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# --- 本地残留 ---
+"$STATE_FILE"
+$STATE_FILE
+*.tmp
+*.log
+node_modules/
+__pycache__/
+*.pyc
+
+# --- 本地诊断缓存 ---
+network-audit-2026Q2/results/raw/
+network-audit-2026Q2/results/tmp/

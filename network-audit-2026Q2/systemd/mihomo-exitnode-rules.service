@@ -1,0 +1,16 @@
+[Unit]
+Description=Apply Tailscale Exit Node iptables rules -> mihomo (Armbian)
+Documentation=file:///opt/contabo/network-audit-2026Q2/RESTART_RECOVERY_GUIDE_2026-04-20.md
+After=network-online.target mihomo.service tailscaled.service
+Wants=network-online.target mihomo.service tailscaled.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/contabo/network-audit-2026Q2/apply_exitnode_rules_safe.sh apply
+ExecStop=/opt/contabo/network-audit-2026Q2/apply_exitnode_rules_safe.sh rollback
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

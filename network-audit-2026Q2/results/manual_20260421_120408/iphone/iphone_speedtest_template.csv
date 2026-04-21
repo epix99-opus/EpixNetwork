@@ -1,0 +1,13 @@
+scenario,run,download_mbps,upload_mbps,ping_ms,jitter_ms,notes
+5g_direct,1,,,,,
+5g_direct,2,,,,,
+5g_direct,3,,,,,
+5g_tailscale_no_exit,1,,,,,
+5g_tailscale_no_exit,2,,,,,
+5g_tailscale_no_exit,3,,,,,
+5g_exit_rpi,1,,,,,
+5g_exit_rpi,2,,,,,
+5g_exit_rpi,3,,,,,
+5g_exit_minipc,1,,,,,
+5g_exit_minipc,2,,,,,
+5g_exit_minipc,3,,,,,
